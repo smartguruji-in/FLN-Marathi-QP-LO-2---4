@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartGuruji - FLN मराठी प्रश्नपत्रिका जनरेटर (LO-2 ते LO-4 | इयत्ता 4 ते 10)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --sgmrfln24-primary: #9333ea;
+      --sgmrfln24-primary-dark: #581c87;
+      --sgmrfln24-accent: #0f766e;
+      --sgmrfln24-bg: #f1f5f9;
+      --sgmrfln24-card: #ffffff;
+      --sgmrfln24-border: #cbd5e1;
+      --sgmrfln24-text: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.sgmrfln24-body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background: var(--sgmrfln24-bg);
+      color: var(--sgmrfln24-text);
+      line-height: 1.6;
+    }
+
+    /* App Header (Hidden in Print) */
+    .sgmrfln24-app-header {
+      background: linear-gradient(135deg, #581c87, #9333ea, #0f766e);
+      color: #ffffff;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .sgmrfln24-app-header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .sgmrfln24-app-header p {
+      margin: 0;
+      font-size: 0.98rem;
+      opacity: 0.95;
+    }
+
+    .sgmrfln24-container {
+      max-width: 1020px;
+      margin: 20px auto 40px auto;
+      padding: 0 14px;
+    }
+
+    .sgmrfln24-controls-card {
+      background: var(--sgmrfln24-card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--sgmrfln24-border);
+      margin-bottom: 22px;
+    }
+
+    .sgmrfln24-section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sgmrfln24-primary-dark);
+      margin: 0 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .sgmrfln24-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .sgmrfln24-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sgmrfln24-field label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .sgmrfln24-field input,
+    .sgmrfln24-field select {
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .sgmrfln24-field input:focus,
+    .sgmrfln24-field select:focus {
+      border-color: var(--sgmrfln24-primary);
+      box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.14);
+    }
+
+    .sgmrfln24-lo-info {
+      background: #faf5ff;
+      border-left: 4px solid var(--sgmrfln24-primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #581c87;
+      margin-bottom: 16px;
+    }
+
+    .sgmrfln24-btn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .sgmrfln24-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .sgmrfln24-btn:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+
+    .sgmrfln24-btn-primary { background: #9333ea; color: #ffffff; }
+    .sgmrfln24-btn-print { background: #0f766e; color: #ffffff; }
+    .sgmrfln24-btn-key { background: #1d4ed8; color: #ffffff; }
+    .sgmrfln24-btn-both { background: #b45309; color: #ffffff; }
+    .sgmrfln24-btn-toggle { background: #334155; color: #ffffff; }
+
+    /* A4 Paper Preview Area */
+    .sgmrfln24-paper-wrapper {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px auto;
+      padding: 12mm 14mm 16mm 14mm;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+      border: 1px solid #cbd5e1;
+      position: relative;
+      color: #000000;
+      font-size: 13.5pt;
+      line-height: 1.55;
+    }
+
+    .sgmrfln24-paper-border {
+      border: 1.8px solid #1e293b;
+      padding: 12px 15px 22px 15px;
+      min-height: 268mm;
+      position: relative;
+    }
+
+    .sgmrfln24-paper-header {
+      text-align: center;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sgmrfln24-school-name {
+      font-size: 15pt;
+      font-weight: 800;
+      margin: 0 0 2px 0;
+      color: #000000;
+    }
+
+    .sgmrfln24-test-title {
+      font-size: 14pt;
+      font-weight: 700;
+      margin: 2px 0 6px 0;
+      color: #000000;
+    }
+
+    .sgmrfln24-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px 12px;
+      font-size: 12pt;
+      font-weight: 600;
+      text-align: left;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #64748b;
+    }
+
+    .sgmrfln24-student-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12pt;
+      font-weight: 600;
+      margin: 8px 0 10px 0;
+      padding: 6px 10px;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      background: #f8fafc;
+    }
+
+    .sgmrfln24-lo-badge-bar {
+      font-size: 11.5pt;
+      font-weight: 700;
+      background: #f1f5f9;
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+
+    .sgmrfln24-q-section {
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+    }
+
+    .sgmrfln24-q-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13.5pt;
+      font-weight: 800;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+    }
+
+    .sgmrfln24-q-marks {
+      font-size: 12pt;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+
+    .sgmrfln24-q-list {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .sgmrfln24-q-list li {
+      margin-bottom: 7px;
+      font-size: 13pt;
+    }
+
+    .sgmrfln24-passage-box {
+      border: 1.4px solid #334155;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 6px 0 10px 0;
+      font-size: 13pt;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .sgmrfln24-scene-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 6px 0 10px 0;
+      background: #ffffff;
+    }
+
+    .sgmrfln24-hint-words {
+      font-size: 12pt;
+      background: #f8fafc;
+      border: 1px dashed #475569;
+      padding: 6px 10px;
+      border-radius: 5px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sgmrfln24-write-lines {
+      margin: 6px 0;
+    }
+
+    .sgmrfln24-line {
+      border-bottom: 1px dotted #475569;
+      height: 26px;
+      margin-bottom: 4px;
+      font-size: 12pt;
+      color: #334155;
+    }
+
+    .sgmrfln24-stage-tag {
+      display: inline-block;
+      font-size: 10pt;
+      font-weight: 700;
+      border: 1px solid #475569;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+      background: #f8fafc;
+    }
+
+    .sgmrfln24-dialogue-box {
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      margin: 6px 0;
+      font-size: 12.8pt;
+    }
+
+    .sgmrfln24-eval-box {
+      margin-top: 16px;
+      border: 1.5px solid #000000;
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 11.5pt;
+      page-break-inside: avoid;
+    }
+
+    .sgmrfln24-eval-title {
+      font-weight: 800;
+      text-align: center;
+      border-bottom: 1px solid #475569;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .sgmrfln24-eval-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      font-weight: 600;
+    }
+
+    /* Small Corner Watermark */
+    .sgmrfln24-watermark {
+      position: absolute;
+      bottom: 6px;
+      right: 12px;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: rgba(15, 23, 42, 0.38);
+      letter-spacing: 0.4px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .sgmrfln24-answer-wrapper {
+      display: block;
+    }
+
+    .sgmrfln24-answer-wrapper.sgmrfln24-hidden {
+      display: none;
+    }
+
+    .sgmrfln24-ans-item {
+      margin-bottom: 8px;
+      font-size: 12.5pt;
+    }
+
+    @media (max-width: 820px) {
+      .sgmrfln24-paper-wrapper {
+        width: 100%;
+        min-height: auto;
+        padding: 12px;
+      }
+      .sgmrfln24-paper-border {
+        min-height: auto;
+      }
+      .sgmrfln24-meta-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Strict A4 Print Rules - No Ads, No URLs, No UI Controls */
+    @page {
+      size: A4 portrait;
+      margin: 8mm 10mm;
+    }
+
+    @media print {
+      body.sgmrfln24-body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .sgmrfln24-no-print {
+        display: none !important;
+      }
+
+      .sgmrfln24-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .sgmrfln24-paper-wrapper {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .sgmrfln24-paper-border {
+        min-height: 274mm;
+        border: 1.6px solid #000000 !important;
+      }
+
+      body.sgmrfln24-print-paper-only #sgmrfln24-answer-paper {
+        display: none !important;
+      }
+
+      body.sgmrfln24-print-key-only #sgmrfln24-question-paper {
+        display: none !important;
+      }
+
+      body.sgmrfln24-print-key-only #sgmrfln24-answer-paper {
+        display: block !important;
+      }
+
+      body.sgmrfln24-print-both #sgmrfln24-answer-paper {
+        display: block !important;
+        page-break-before: always;
+      }
+
+      .sgmrfln24-watermark {
+        color: rgba(0, 0, 0, 0.35) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sgmrfln24-lo-badge-bar,
+      .sgmrfln24-student-row,
+      .sgmrfln24-stage-tag,
+      .sgmrfln24-passage-box,
+      .sgmrfln24-dialogue-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body class="sgmrfln24-body">
+
+  <!-- App Header (Not Printed) -->
+  <header class="sgmrfln24-app-header sgmrfln24-no-print">
+    <h1>FLN मराठी प्रश्नपत्रिका जनरेटर (LO-2 ते LO-4 | इयत्ता 4 ते 10)</h1>
+    <p>वाचन आकलन (कोण, काय, कुठे, का) | स्वलेखन (3-5 वाक्ये) | दैनंदिन मराठी संभाषण | 10 व 20 गुण</p>
+  </header>
+
+  <main class="sgmrfln24-container">
+
+    <!-- Control Panel (Not Printed) -->
+    <section class="sgmrfln24-controls-card sgmrfln24-no-print">
+      <h2 class="sgmrfln24-section-title">प्रश्नपत्रिका सेटिंग्ज निवडा</h2>
+
+      <div class="sgmrfln24-grid">
+        <div class="sgmrfln24-field">
+          <label for="sgmrfln24-test-name">चाचणीचे नाव (Manual Test Name):</label>
+          <input type="text" id="sgmrfln24-test-name" value="FLN मराठी आकलन व लेखन चाचणी - 2026" placeholder="चाचणीचे नाव लिहा..." />
+        </div>
+
+        <div class="sgmrfln24-field">
+          <label for="sgmrfln24-school-name">शाळेचे नाव (ऐच्छिक):</label>
+          <input type="text" id="sgmrfln24-school-name" value="सरकारी मराठी उच्च प्राथमिक शाळा" placeholder="शाळेचे नाव लिहा..." />
+        </div>
+
+        <div class="sgmrfln24-field">
+          <label for="sgmrfln24-class">इयत्ता निवडा (4 ते 10):</label>
+          <select id="sgmrfln24-class">
+            <option value="4">इयत्ता 4 थी (प्राथमिक स्तर)</option>
+            <option value="5">इयत्ता 5 वी (प्राथमिक स्तर)</option>
+            <option value="6">इयत्ता 6 वी (उच्च प्राथमिक स्तर)</option>
+            <option value="7">इयत्ता 7 वी (उच्च प्राथमिक स्तर)</option>
+            <option value="8">इयत्ता 8 वी (माध्यमिक मूलभूत स्तर)</option>
+            <option value="9">इयत्ता 9 वी (माध्यमिक मूलभूत स्तर)</option>
+            <option value="10">इयत्ता 10 वी (माध्यमिक मूलभूत स्तर)</option>
+          </select>
+        </div>
+
+        <div class="sgmrfln24-field">
+          <label for="sgmrfln24-lo">अध्ययन निष्पत्ती (FLN LO) निवडा:</label>
+          <select id="sgmrfln24-lo">
+            <option value="LO2">FLN LO-2 : वाचलेल्या विषयाचे आकलन (कोण, काय, कुठे, का)</option>
+            <option value="LO3">FLN LO-3 : सोप्या वाक्यांना स्वतःहून लिहिणे (3-5 वाक्ये)</option>
+            <option value="LO4">FLN LO-4 : दैनंदिन जीवनात मराठी भाषेचा वापर व बोलणे</option>
+            <option value="ALL">एकत्रित चाचणी : FLN LO-2 ते LO-4 (सर्व टप्पे)</option>
+          </select>
+        </div>
+
+        <div class="sgmrfln24-field">
+          <label for="sgmrfln24-marks">एकूण गुण निवडा:</label>
+          <select id="sgmrfln24-marks">
+            <option value="10">10 गुण (किमान चाचणी)</option>
+            <option value="20" selected>20 गुण (संपूर्ण चाचणी)</option>
+          </select>
+        </div>
+
+        <div class="sgmrfln24-field">
+          <label for="sgmrfln24-date">दिनांक:</label>
+          <input type="text" id="sgmrfln24-date" placeholder="DD/MM/YYYY" />
+        </div>
+      </div>
+
+      <div id="sgmrfln24-lo-desc-box" class="sgmrfln24-lo-info"></div>
+
+      <div class="sgmrfln24-btn-bar">
+        <button type="button" class="sgmrfln24-btn sgmrfln24-btn-primary" onclick="sgmrfln24Generate()">
+          🔄 नवीन प्रश्नपत्रिका तयार करा
+        </button>
+        <button type="button" class="sgmrfln24-btn sgmrfln24-btn-print" onclick="sgmrfln24Print('paper')">
+          🖨️ प्रश्नपत्रिका प्रिंट / PDF करा
+        </button>
+        <button type="button" class="sgmrfln24-btn sgmrfln24-btn-key" onclick="sgmrfln24Print('key')">
+          📄 उत्तरसूची प्रिंट / PDF करा
+        </button>
+        <button type="button" class="sgmrfln24-btn sgmrfln24-btn-both" onclick="sgmrfln24Print('both')">
+          📚 प्रश्नपत्रिका + उत्तरसूची PDF
+        </button>
+        <button type="button" class="sgmrfln24-btn sgmrfln24-btn-toggle" onclick="sgmrfln24ToggleKey()">
+          👁️ उत्तरसूची दाखवा / लपवा
+        </button>
+      </div>
+    </section>
+
+    <!-- A4 Question Paper Preview -->
+    <article id="sgmrfln24-question-paper" class="sgmrfln24-paper-wrapper">
+      <div class="sgmrfln24-paper-border">
+        <div class="sgmrfln24-paper-header">
+          <div id="sgmrfln24-out-school" class="sgmrfln24-school-name"></div>
+          <div id="sgmrfln24-out-test" class="sgmrfln24-test-title"></div>
+          <div class="sgmrfln24-meta-grid">
+            <div>विषय : मराठी</div>
+            <div>इयत्ता : <span id="sgmrfln24-out-class"></span></div>
+            <div>एकूण गुण : <span id="sgmrfln24-out-marks"></span></div>
+            <div>वेळ : <span id="sgmrfln24-out-time"></span></div>
+            <div>दिनांक : <span id="sgmrfln24-out-date"></span></div>
+            <div>तपासणी : FLN (LO-2 ते LO-4)</div>
+          </div>
+        </div>
+
+        <div class="sgmrfln24-student-row">
+          <div>विद्यार्थ्याचे नाव : ______________________________________</div>
+          <div>हजेरी क्र. : _________</div>
+        </div>
+
+        <div id="sgmrfln24-out-lo-bar" class="sgmrfln24-lo-badge-bar"></div>
+
+        <!-- Questions Container -->
+        <div id="sgmrfln24-questions-container"></div>
+
+        <!-- FLN Assessment Box -->
+        <div class="sgmrfln24-eval-box">
+          <div class="sgmrfln24-eval-title">शिक्षक मूल्यांकन व FLN विद्यार्थी तपासणी नोंद (LO-2 ते LO-4)</div>
+          <div class="sgmrfln24-eval-grid">
+            <div>प्राप्त गुण : ______ / <span id="sgmrfln24-eval-total"></span></div>
+            <div>स्तर श्रेणी : [ &nbsp; ] श्रेणी A (80%+) &nbsp; [ &nbsp; ] श्रेणी B</div>
+            <div>FLN विद्यार्थी आहे का? : [ &nbsp; ] होय &nbsp;&nbsp; [ &nbsp; ] नाही</div>
+            <div>शिक्षक स्वाक्षरी : ____________________</div>
+          </div>
+        </div>
+
+        <div class="sgmrfln24-watermark">SmartGuruji</div>
+      </div>
+    </article>
+
+    <!-- A4 Answer Key Preview -->
+    <article id="sgmrfln24-answer-paper" class="sgmrfln24-paper-wrapper sgmrfln24-answer-wrapper">
+      <div class="sgmrfln24-paper-border">
+        <div class="sgmrfln24-paper-header">
+          <div id="sgmrfln24-ans-school" class="sgmrfln24-school-name"></div>
+          <div id="sgmrfln24-ans-test" class="sgmrfln24-test-title"></div>
+          <div class="sgmrfln24-meta-grid">
+            <div>दस्तऐवज : आदर्श उत्तरसूची</div>
+            <div>इयत्ता : <span id="sgmrfln24-ans-class"></span></div>
+            <div>एकूण गुण : <span id="sgmrfln24-ans-marks"></span></div>
+          </div>
+        </div>
+
+        <div id="sgmrfln24-answers-container"></div>
+
+        <div class="sgmrfln24-watermark">SmartGuruji</div>
+      </div>
+    </article>
+
+  </main>
+
+  <script>
+    function sgShuffle(arr) {
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    function sgPick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // Set Today's Date in English Digits
+    (function initDate() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      document.getElementById('sgmrfln24-date').value = `${dd}/${mm}/${yyyy}`;
+    })();
+
+    // ==========================================
+    // INLINE SVG SCENES (PRINT-SAFE)
+    // ==========================================
+    const SVG_SCENES = [
+      {
+        title: 'निसर्ग आणि सुंदर घर',
+        hints: 'सूर्य, झाड, घर, पक्षी, डोंगर, हिरवळ',
+        model: '1) चित्रात एक सुंदर घर दिसत आहे. 2) घराशेजारी हिरवेगार झाड आहे. 3) आकाशात सूर्य उगवला आहे. 4) हे निसर्गाचे चित्र खूप छान आहे.',
+        svg: `<svg width="210" height="115" viewBox="0 0 210 115" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #94a3b8; border-radius:6px; background:#eff6ff;">
+          <circle cx="175" cy="24" r="14" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+          <polygon points="0,85 50,35 100,85" fill="#cbd5e1" stroke="#000" stroke-width="1.3"/>
+          <rect x="0" y="85" width="210" height="30" fill="#bbf7d0"/>
+          <polygon points="105,36 72,62 138,62" fill="#fca5a5" stroke="#000" stroke-width="1.6"/>
+          <rect x="82" y="62" width="46" height="34" fill="#fef3c7" stroke="#000" stroke-width="1.6"/>
+          <rect x="98" y="75" width="14" height="21" fill="#92400e" stroke="#000" stroke-width="1.2"/>
+          <rect x="155" y="68" width="10" height="28" fill="#92400e" stroke="#000" stroke-width="1.3"/>
+          <circle cx="160" cy="54" r="16" fill="#4ade80" stroke="#000" stroke-width="1.5"/>
+        </svg>`
+      },
+      {
+        title: 'माझी शाळा',
+        hints: 'शाळा, राष्ट्रध्वज, झाड, मैदान, विद्यार्थी',
+        model: '1) हे माझ्या शाळेचे चित्र आहे. 2) शाळेसमोर भारताचा राष्ट्रध्वज फडकत आहे. 3) शाळेच्या बाजूला मोठे झाड आहे. 4) मला माझी शाळा खूप आवडते.',
+        svg: `<svg width="210" height="115" viewBox="0 0 210 115" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #94a3b8; border-radius:6px; background:#f0f9ff;">
+          <rect x="0" y="90" width="210" height="25" fill="#dcfce7"/>
+          <rect x="25" y="42" width="105" height="50" fill="#fde68a" stroke="#000" stroke-width="1.6"/>
+          <polygon points="20,42 77,16 135,42" fill="#f87171" stroke="#000" stroke-width="1.6"/>
+          <rect x="66" y="64" width="22" height="28" fill="#92400e" stroke="#000" stroke-width="1.3"/>
+          <rect x="35" y="54" width="18" height="14" fill="#bae6fd" stroke="#000" stroke-width="1.2"/>
+          <rect x="102" y="54" width="18" height="14" fill="#bae6fd" stroke="#000" stroke-width="1.2"/>
+          <text x="77" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="#000">शाळा</text>
+          <line x1="168" y1="22" x2="168" y2="92" stroke="#000" stroke-width="2.2"/>
+          <rect x="168" y="24" width="28" height="6" fill="#fb923c" stroke="#000" stroke-width="0.8"/>
+          <rect x="168" y="30" width="28" height="6" fill="#ffffff" stroke="#000" stroke-width="0.8"/>
+          <rect x="168" y="36" width="28" height="6" fill="#22c55e" stroke="#000" stroke-width="0.8"/>
+        </svg>`
+      }
+    ];
+
+    const SIGNBOARD_SVGS = [
+      {
+        svg: `<svg width="240" height="78" viewBox="0 0 240 78" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="228" height="66" rx="8" fill="#fef9c3" stroke="#000" stroke-width="2.2"/>
+          <text x="120" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">सूचना फलक</text>
+          <text x="120" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#000">परिसर स्वच्छ ठेवा.</text>
+          <text x="120" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#000">कचरा नेहमी कचराकुंडीत टाका.</text>
+        </svg>`,
+        q1: 'हा सूचना फलक आपल्याला काय सांगतो?',
+        a1: 'परिसर स्वच्छ ठेवा आणि कचरा कचराकुंडीत टाका.',
+        q2: 'कचरा कुठे टाकावा?',
+        a2: 'कचराकुंडीत टाकावा.'
+      },
+      {
+        svg: `<svg width="240" height="78" viewBox="0 0 240 78" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="228" height="66" rx="8" fill="#e0f2fe" stroke="#000" stroke-width="2.2"/>
+          <text x="120" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">वाचनालय सूचना</text>
+          <text x="120" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#000">वेळ : सकाळी 9 ते सायं 5</text>
+          <text x="120" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#000">येथे शांतता राखावी.</text>
+        </svg>`,
+        q1: 'वाचनालय कधी उघडे असते?',
+        a1: 'सकाळी 9 ते सायं 5 वाजेपर्यंत.',
+        q2: 'वाचनालयात काय पाळावे?',
+        a2: 'शांतता राखावी.'
+      }
+    ];
+
+    // ==========================================
+    // LO-2 PASSAGES (कोण, काय, कुठे, का)
+    // ==========================================
+    const LO2_PASSAGES_BASIC = [
+      {
+        title: 'राजूची प्रामाणिकता',
+        text: 'राजू इयत्ता 4 थी मध्ये शिकतो. तो रोज सकाळी शाळेत जातो. एकदा त्याला शाळेच्या मैदानावर एक सुंदर पेन सापडला. त्याने तो पेन लगेच वर्गातील शिक्षकांना दिला, कारण दुसऱ्याची वस्तू स्वतःकडे ठेवणे चुकीचे असते.',
+        qs: [
+          { tag: 'कोण', q: 'इयत्ता 4 थी मध्ये कोण शिकतो?', a: 'राजू' },
+          { tag: 'काय', q: 'राजूला मैदानावर काय सापडले?', a: 'एक सुंदर पेन सापडला.' },
+          { tag: 'कुठे', q: 'राजूला पेन कुठे सापडला?', a: 'शाळेच्या मैदानावर.' },
+          { tag: 'का', q: 'राजूने पेन शिक्षकांना का दिला?', a: 'कारण दुसऱ्याची वस्तू स्वतःकडे ठेवणे चुकीचे असते.' }
+        ]
+      },
+      {
+        title: 'सीमाची बाग',
+        text: 'सीमाच्या घरासमोर एक छोटी बाग आहे. तिने बागेत गुलाब आणि मोगऱ्याची रोपे लावली आहेत. ती रोज सकाळी रोपांना पाणी घालते, कारण पाण्यामुळे झाडे छान वाढतात आणि फुले फुलतात.',
+        qs: [
+          { tag: 'कोण', q: 'रोपांना रोज पाणी कोण घालते?', a: 'सीमा' },
+          { tag: 'काय', q: 'सीमाने बागेत काय लावले आहे?', a: 'गुलाब आणि मोगऱ्याची रोपे.' },
+          { tag: 'कुठे', q: 'छोटी बाग कुठे आहे?', a: 'सीमाच्या घरासमोर.' },
+          { tag: 'का', q: 'सीमा रोपांना पाणी का घालते?', a: 'कारण पाण्यामुळे झाडे छान वाढतात आणि फुले फुलतात.' }
+        ]
+      }
+    ];
+
+    const LO2_PASSAGES_UPPER = [
+      {
+        title: 'स्वच्छ गाव मोहीम',
+        text: 'रविवारी सकाळी गावातील सर्व विद्यार्थी ग्रामपंचायत चौकात जमले. त्यांनी हातात झाडू घेऊन गावातील रस्ते स्वच्छ केले. विद्यार्थ्यांनी ही मोहीम राबवली, कारण स्वच्छतेमुळे रोगराई दूर राहते आणि गाव सुंदर दिसते.',
+        qs: [
+          { tag: 'कोण', q: 'रविवारी सकाळी चौकात कोण जमले?', a: 'गावातील सर्व विद्यार्थी.' },
+          { tag: 'काय', q: 'विद्यार्थ्यांनी हातात झाडू घेऊन काय केले?', a: 'गावातील रस्ते स्वच्छ केले.' },
+          { tag: 'कुठे', q: 'विद्यार्थी कुठे जमले होते?', a: 'ग्रामपंचायत चौकात.' },
+          { tag: 'का', q: 'विद्यार्थ्यांनी स्वच्छता मोहीम का राबवली?', a: 'कारण स्वच्छतेमुळे रोगराई दूर राहते आणि गाव सुंदर दिसते.' }
+        ]
+      },
+      {
+        title: 'शेतकरी दादा',
+        text: 'किसनराव एक कष्टाळू शेतकरी आहेत. ते रोज पहाटे आपल्या शेतात जातात आणि ज्वारी व भाजीपाला पिकवतात. ते शेतात खूप मेहनत घेतात, कारण त्यांच्या पिकवलेल्या धान्यामुळे संपूर्ण समाजाला अन्न मिळते.',
+        qs: [
+          { tag: 'कोण', q: 'कष्टाळू शेतकरी कोण आहेत?', a: 'किसनराव' },
+          { tag: 'काय', q: 'किसनराव शेतात काय पिकवतात?', a: 'ज्वारी व भाजीपाला.' },
+          { tag: 'कुठे', q: 'ते रोज पहाटे कुठे जातात?', a: 'आपल्या शेतात.' },
+          { tag: 'का', q: 'किसनराव शेतात खूप मेहनत का घेतात?', a: 'कारण त्यांच्या पिकवलेल्या धान्यामुळे समाजाला अन्न मिळते.' }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // LO-3 & LO-4 DATA POOLS
+    // ==========================================
+    const LO3_TOPICS = ['माझी आई', 'माझा आवडता मित्र', 'माझी शाळा', 'माझा आवडता प्राणी', 'पावसाळा ऋतू'];
+    const LO3_WORDS = ['शाळा', 'पाणी', 'झाड', 'पुस्तक', 'सूर्य', 'मित्र', 'स्वच्छता', 'खेळ'];
+
+    const LO4_DIALOGUES = [
+      {
+        title: 'दुकानदार आणि विद्यार्थी संवाद',
+        lines: [
+          'विद्यार्थी : काका, मला एक वही आणि पेन द्याल का?',
+          'दुकानदार : हो, नक्की! ही घे वही आणि पेन. एकूण Rs. 30 झाले.',
+          'विद्यार्थी : हे घ्या Rs. 30. ________________________ . (आभार व्यक्त करा)',
+          'दुकानदार : ________________________ ! पुन्हा ये.'
+        ],
+        ans: '1) धन्यवाद काका!  |  2) स्वागत आहे / काही हरकत नाही.'
+      },
+      {
+        title: 'शिक्षक आणि विद्यार्थी संवाद',
+        lines: [
+          'विद्यार्थी : सर, मी वर्गात येऊ का?',
+          'शिक्षक : हो, आत ये. आज थोडा उशीर का झाला?',
+          'विद्यार्थी : ________________________ . (योग्य कारण सांगा)',
+          'शिक्षक : ठीक आहे, उद्यापासून वेळेवर ये.'
+        ],
+        ans: '1) माफ करा सर, सायकल पंक्चर झाली होती / पाऊस आला होता (कोणतेही योग्य कारण).'
+      }
+    ];
+
+    const LO4_POLITE = [
+      { q: 'तुम्हाला मित्राने पेन दिला, तर तुम्ही त्याला काय म्हणाल?', a: 'धन्यवाद / आभारी आहे.' },
+      { q: 'तुमच्याकडून चुकून कोणाचा धक्का लागला, तर तुम्ही काय म्हणाल?', a: 'माफ करा.' },
+      { q: 'सकाळी शाळेत शिक्षकांना भेटल्यावर तुम्ही काय म्हणाल?', a: 'नमस्ते / सुप्रभात सर किंवा बाई.' },
+      { q: 'घरी पाहुणे आल्यावर तुम्ही त्यांचे स्वागत कसे कराल?', a: 'नमस्ते, या आत बसा. पाणी देऊ का?' }
+    ];
+
+    // ==========================================
+    // LO DESCRIPTION UPDATER
+    // ==========================================
+    function updateLODesc() {
+      const cls = parseInt(document.getElementById('sgmrfln24-class').value, 10);
+      const lo = document.getElementById('sgmrfln24-lo').value;
+      const box = document.getElementById('sgmrfln24-lo-desc-box');
+
+      const map = {
+        LO2: `<strong>FLN LO-2 (इयत्ता ${cls}):</strong> वाचलेल्या विषयाला समजून घेऊन, प्रश्नांना उत्तर देणे (कोण, काय, कुठे, का).`,
+        LO3: `<strong>FLN LO-3 (इयत्ता ${cls}):</strong> सोप्या वाक्यांना स्वतःहून लिहिणे (3 ते 5 वाक्ये) — चित्राधारित व विषयाधारित स्वलेखन.`,
+        LO4: `<strong>FLN LO-4 (इयत्ता ${cls}):</strong> दैनंदिन जीवनात मराठी भाषेचा बोलण्यासाठी तसेच व्यवहारात वापर करणे (संवाद, सूचना फलक, शिष्टाचार).`,
+        ALL: `<strong>एकत्रित चाचणी (इयत्ता ${cls}):</strong> FLN LO-2 (वाचन आकलन), FLN LO-3 (3-5 वाक्ये स्वलेखन) आणि FLN LO-4 (दैनंदिन मराठी वापर) या तिन्ही टप्प्यांची तपासणी.`
+      };
+      box.innerHTML = map[lo];
+    }
+
+    document.getElementById('sgmrfln24-class').addEventListener('change', () => { updateLODesc(); sgmrfln24Generate(); });
+    document.getElementById('sgmrfln24-lo').addEventListener('change', () => { updateLODesc(); sgmrfln24Generate(); });
+    document.getElementById('sgmrfln24-marks').addEventListener('change', sgmrfln24Generate);
+    document.getElementById('sgmrfln24-test-name').addEventListener('input', syncHeader);
+    document.getElementById('sgmrfln24-school-name').addEventListener('input', syncHeader);
+    document.getElementById('sgmrfln24-date').addEventListener('input', syncHeader);
+
+    function syncHeader() {
+      const testName = document.getElementById('sgmrfln24-test-name').value.trim() || 'FLN मराठी चाचणी परीक्षा';
+      const schoolName = document.getElementById('sgmrfln24-school-name').value.trim() || 'शाळेचे नाव';
+      const cls = document.getElementById('sgmrfln24-class').value;
+      const marks = document.getElementById('sgmrfln24-marks').value;
+      const dt = document.getElementById('sgmrfln24-date').value.trim();
+
+      document.getElementById('sgmrfln24-out-school').textContent = schoolName;
+      document.getElementById('sgmrfln24-out-test').textContent = testName;
+      document.getElementById('sgmrfln24-out-class').textContent = `${cls}`;
+      document.getElementById('sgmrfln24-out-marks').textContent = `${marks}`;
+      document.getElementById('sgmrfln24-out-time').textContent = marks === '10' ? '30 मिनिटे' : '45 मिनिटे';
+      document.getElementById('sgmrfln24-out-date').textContent = dt;
+      document.getElementById('sgmrfln24-eval-total').textContent = marks;
+
+      document.getElementById('sgmrfln24-ans-school').textContent = schoolName;
+      document.getElementById('sgmrfln24-ans-test').textContent = `${testName} - उत्तरसूची`;
+      document.getElementById('sgmrfln24-ans-class').textContent = `${cls}`;
+      document.getElementById('sgmrfln24-ans-marks').textContent = `${marks}`;
+    }
+
+    // ==========================================
+    // BUILDER 1: FLN LO-2 (कोण, काय, कुठे, का)
+    // ==========================================
+    function buildLO2(isUpper, marks) {
+      const sections = [];
+      const answers = [];
+      const is20 = marks === 20;
+      const pool = sgShuffle(isUpper ? LO2_PASSAGES_UPPER : LO2_PASSAGES_BASIC);
+
+      const p1 = pool[0];
+      sections.push(`
+        <div class="sgmrfln24-q-section">
+          <div class="sgmrfln24-q-heading">
+            <span>प्र. 1) खालील उतारा काळजीपूर्वक वाचा व प्रश्नांची उत्तरे लिहा. (कोण, काय, कुठे, का)</span>
+            <span class="sgmrfln24-q-marks">(8 गुण)</span>
+          </div>
+          <div class="sgmrfln24-passage-box">
+            <strong>उतारा 1 : ${p1.title}</strong><br/>${p1.text}
+          </div>
+          <ol class="sgmrfln24-q-list">
+            ${p1.qs.map(item => `<li><span class="sgmrfln24-stage-tag">${item.tag}</span> ${item.q}<br/>उत्तर : ___________________________________________________</li>`).join('')}
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 1 (उतारा 1 उत्तरे):</strong> ${p1.qs.map((q, i) => `${i + 1}) [${q.tag}] ${q.a}`).join(' | ')}</div>`);
+
+      if (is20) {
+        const p2 = pool[1];
+        sections.push(`
+          <div class="sgmrfln24-q-section">
+            <div class="sgmrfln24-q-heading">
+              <span>प्र. 2) खालील दुसरा उतारा वाचून प्रश्नांची उत्तरे लिहा. (कोण, काय, कुठे, का)</span>
+              <span class="sgmrfln24-q-marks">(8 गुण)</span>
+            </div>
+            <div class="sgmrfln24-passage-box">
+              <strong>उतारा 2 : ${p2.title}</strong><br/>${p2.text}
+            </div>
+            <ol class="sgmrfln24-q-list">
+              ${p2.qs.map(item => `<li><span class="sgmrfln24-stage-tag">${item.tag}</span> ${item.q}<br/>उत्तर : ___________________________________________________</li>`).join('')}
+            </ol>
+          </div>
+        `);
+        answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 2 (उतारा 2 उत्तरे):</strong> ${p2.qs.map((q, i) => `${i + 1}) [${q.tag}] ${q.a}`).join(' | ')}</div>`);
+      }
+
+      sections.push(`
+        <div class="sgmrfln24-q-section">
+          <div class="sgmrfln24-q-heading">
+            <span>प्र. ${is20 ? 3 : 2}) मौखिक आकलन : वाचलेल्या उताऱ्याचा अर्थ आपल्या शब्दांत तोंडी सांगा.</span>
+            <span class="sgmrfln24-q-marks">(${is20 ? 4 : 2} गुण)</span>
+          </div>
+          <div style="font-size:12.5pt; padding-left:6px;">(शिक्षकांनी विद्यार्थ्यास उताऱ्यातील मुख्य घटना व बोध तोंडी विचारून गुण द्यावेत.)</div>
+        </div>
+      `);
+      answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. ${is20 ? 3 : 2} (मौखिक आकलन):</strong> विद्यार्थ्याने उताऱ्याचा अर्थ अचूक सांगितल्यास पूर्ण गुण द्यावेत.</div>`);
+
+      return { sections, answers };
+    }
+
+    // ==========================================
+    // BUILDER 2: FLN LO-3 (सोपी वाक्ये स्वतःहून लिहिणे 3-5 वाक्ये)
+    // ==========================================
+    function buildLO3(marks) {
+      const sections = [];
+      const answers = [];
+      const is20 = marks === 20;
+
+      const scene = sgPick(SVG_SCENES);
+      sections.push(`
+        <div class="sgmrfln24-q-section">
+          <div class="sgmrfln24-q-heading">
+            <span>प्र. 1) चित्र पहा आणि त्यावर स्वतःहून 3 ते 5 सोपी वाक्ये लिहा.</span>
+            <span class="sgmrfln24-q-marks">(${is20 ? 6 : 5} गुण)</span>
+          </div>
+          <div class="sgmrfln24-scene-box">
+            ${scene.svg}
+            <div class="sgmrfln24-hint-words">
+              <strong>चित्राचे नाव :</strong> ${scene.title}<br/>
+              <strong>मदतीचे शब्द :</strong> ${scene.hints}
+            </div>
+          </div>
+          <div class="sgmrfln24-write-lines">
+            <div class="sgmrfln24-line">1)</div>
+            <div class="sgmrfln24-line">2)</div>
+            <div class="sgmrfln24-line">3)</div>
+            <div class="sgmrfln24-line">4)</div>
+            <div class="sgmrfln24-line">5)</div>
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 1 (नमुना चित्र वाक्ये):</strong> ${scene.model}</div>`);
+
+      const topic = sgPick(LO3_TOPICS);
+      sections.push(`
+        <div class="sgmrfln24-q-section">
+          <div class="sgmrfln24-q-heading">
+            <span>प्र. 2) '${topic}' या विषयावर स्वतःहून 3 ते 5 सोपी वाक्ये लिहा.</span>
+            <span class="sgmrfln24-q-marks">(${is20 ? 6 : 5} गुण)</span>
+          </div>
+          <div class="sgmrfln24-write-lines">
+            <div class="sgmrfln24-line">1)</div>
+            <div class="sgmrfln24-line">2)</div>
+            <div class="sgmrfln24-line">3)</div>
+            <div class="sgmrfln24-line">4)</div>
+            <div class="sgmrfln24-line">5)</div>
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 2 (स्वलेखन - ${topic}):</strong> विद्यार्थ्याने शुद्ध व अर्थपूर्ण 3 ते 5 सोपी वाक्ये लिहिल्यास पूर्ण गुण द्यावेत.</div>`);
+
+      if (is20) {
+        const wList = sgShuffle(LO3_WORDS).slice(0, 4);
+        sections.push(`
+          <div class="sgmrfln24-q-section">
+            <div class="sgmrfln24-q-heading">
+              <span>प्र. 3) खालील प्रत्येक शब्दाचा वापर करून 1 सोपे वाक्य स्वतः लिहा.</span>
+              <span class="sgmrfln24-q-marks">(4 गुण)</span>
+            </div>
+            <ol class="sgmrfln24-q-list">
+              ${wList.map(w => `<li><strong>${w} :</strong> ___________________________________________________</li>`).join('')}
+            </ol>
+          </div>
+        `);
+        answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 3 (शब्दांवरून वाक्ये):</strong> दिलेल्या शब्दांचा (${wList.join(', ')}) अचूक वापर करून अर्थपूर्ण वाक्य बनवल्यास प्रत्येकी 1 गुण.</div>`);
+
+        sections.push(`
+          <div class="sgmrfln24-q-section">
+            <div class="sgmrfln24-q-heading">
+              <span>प्र. 4) खालील अपूर्ण वाक्ये स्वतःच्या शब्दांत पूर्ण करा.</span>
+              <span class="sgmrfln24-q-marks">(4 गुण)</span>
+            </div>
+            <ol class="sgmrfln24-q-list">
+              <li>मला सकाळी लवकर उठायला आवडते, कारण ______________________________ .</li>
+              <li>आम्ही सर्व मित्र मैदानावर ___________________________________________ .</li>
+            </ol>
+          </div>
+        `);
+        answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 4 (वाक्य पूर्ण करा):</strong> विद्यार्थ्याने संदर्भास योग्य व अर्थपूर्ण वाक्य पूर्ण केल्यास प्रत्येकी 2 गुण.</div>`);
+      }
+
+      return { sections, answers };
+    }
+
+    // ==========================================
+    // BUILDER 3: FLN LO-4 (दैनंदिन जीवनात मराठीचा वापर)
+    // ==========================================
+    function buildLO4(marks) {
+      const sections = [];
+      const answers = [];
+      const is20 = marks === 20;
+
+      // Q1: Dialogue Completion
+      const dlg = sgPick(LO4_DIALOGUES);
+      sections.push(`
+        <div class="sgmrfln24-q-section">
+          <div class="sgmrfln24-q-heading">
+            <span>प्र. 1) दैनंदिन संवाद : खालील संवाद वाचून रिकाम्या जागी योग्य वाक्य लिहा.</span>
+            <span class="sgmrfln24-q-marks">(${is20 ? 6 : 4} गुण)</span>
+          </div>
+          <div class="sgmrfln24-dialogue-box">
+            <strong>${dlg.title}</strong><br/>
+            ${dlg.lines.map(l => `<div>${l}</div>`).join('')}
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 1 (संवाद पूर्ण करा):</strong> ${dlg.ans}</div>`);
+
+      // Q2: Signboard Picture Reading
+      const sb = sgPick(SIGNBOARD_SVGS);
+      sections.push(`
+        <div class="sgmrfln24-q-section">
+          <div class="sgmrfln24-q-heading">
+            <span>प्र. 2) चित्र पाहून वाचा (सूचना फलक) आणि प्रश्नांची उत्तरे लिहा.</span>
+            <span class="sgmrfln24-q-marks">(${is20 ? 4 : 3} गुण)</span>
+          </div>
+          <div class="sgmrfln24-scene-box">${sb.svg}</div>
+          <ol class="sgmrfln24-q-list">
+            <li>${sb.q1} : _______________________________________</li>
+            <li>${sb.q2} : _______________________________________</li>
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 2 (सूचना फलक):</strong> 1) ${sb.a1} | 2) ${sb.a2}</div>`);
+
+      // Q3: Polite Expressions (20 marks)
+      if (is20) {
+        const pol = sgShuffle(LO4_POLITE);
+        sections.push(`
+          <div class="sgmrfln24-q-section">
+            <div class="sgmrfln24-q-heading">
+              <span>प्र. 3) दैनंदिन शिष्टाचार : अशा प्रसंगी तुम्ही मराठीत काय म्हणाल?</span>
+              <span class="sgmrfln24-q-marks">(4 गुण)</span>
+            </div>
+            <ol class="sgmrfln24-q-list">
+              ${pol.map(p => `<li>${p.q}<br/>उत्तर : ___________________________________________________</li>`).join('')}
+            </ol>
+          </div>
+        `);
+        answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 3 (शिष्टाचार वाक्ये):</strong> ${pol.map((p, i) => `${i + 1}) ${p.a}`).join(' | ')}</div>`);
+      }
+
+      // Q4: Oral Speaking / Daily Life Role-Play
+      sections.push(`
+        <div class="sgmrfln24-q-section">
+          <div class="sgmrfln24-q-heading">
+            <span>प्र. ${is20 ? 4 : 3}) मौखिक संभाषण (बोलण्याचा सराव - शिक्षकांसमोर मराठीत बोला).</span>
+            <span class="sgmrfln24-q-marks">(${is20 ? 6 : 3} गुण)</span>
+          </div>
+          <ol class="sgmrfln24-q-list">
+            <li>स्वतःची ओळख (नाव, इयत्ता, गाव, आवड) मराठीत 3 ते 4 वाक्यांत सांगा.</li>
+            <li>तुमचा कालचा दिवस कसा गेला हे तुमच्या मित्राला/शिक्षकांना मराठीत सांगा.</li>
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. ${is20 ? 4 : 3} (मौखिक संभाषण):</strong> विद्यार्थ्याने आत्मविश्वासाने व स्पष्ट मराठी भाषेत बोलल्यास पूर्ण गुण द्यावेत.</div>`);
+
+      return { sections, answers };
+    }
+
+    // ==========================================
+    // BUILDER 4: COMBINED LO-2 TO LO-4
+    // ==========================================
+    function buildAll(isUpper, marks) {
+      const sections = [];
+      const answers = [];
+      const is20 = marks === 20;
+
+      // Q1: LO-2 Passage (कोण, काय, कुठे, का)
+      const p1 = sgPick(isUpper ? LO2_PASSAGES_UPPER : LO2_PASSAGES_BASIC);
+      const qCount = is20 ? 4 : 2;
+      sections.push(`
+        <div class="sgmrfln24-q-section">
+          <div class="sgmrfln24-q-heading">
+            <span>प्र. 1) FLN LO-2 : उतारा वाचून उत्तरे लिहा. (कोण, काय, कुठे, का)</span>
+            <span class="sgmrfln24-q-marks">(${is20 ? 8 : 4} गुण)</span>
+          </div>
+          <div class="sgmrfln24-passage-box"><strong>${p1.title} :</strong> ${p1.text}</div>
+          <ol class="sgmrfln24-q-list">
+            ${p1.qs.slice(0, qCount).map(q => `<li><span class="sgmrfln24-stage-tag">${q.tag}</span> ${q.q} : ______________________________</li>`).join('')}
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 1 (FLN LO-2):</strong> ${p1.qs.slice(0, qCount).map((q, i) => `${i + 1}) ${q.a}`).join(' | ')}</div>`);
+
+      // Q2: LO-3 Picture Based 3-5 sentences
+      const scene = sgPick(SVG_SCENES);
+      sections.push(`
+        <div class="sgmrfln24-q-section">
+          <div class="sgmrfln24-q-heading">
+            <span>प्र. 2) FLN LO-3 : चित्र पाहून स्वतःहून 3 ते 5 सोपी वाक्ये लिहा.</span>
+            <span class="sgmrfln24-q-marks">(${is20 ? 6 : 3} गुण)</span>
+          </div>
+          <div class="sgmrfln24-scene-box">
+            ${scene.svg}
+            <div class="sgmrfln24-hint-words"><strong>मदतीचे शब्द :</strong> ${scene.hints}</div>
+          </div>
+          <div class="sgmrfln24-write-lines">
+            <div class="sgmrfln24-line">1)</div>
+            <div class="sgmrfln24-line">2)</div>
+            <div class="sgmrfln24-line">3)</div>
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 2 (FLN LO-3 नमुना):</strong> ${scene.model}</div>`);
+
+      // Q3: LO-4 Daily Life Usage
+      const sb = sgPick(SIGNBOARD_SVGS);
+      const pol = sgPick(LO4_POLITE);
+      sections.push(`
+        <div class="sgmrfln24-q-section">
+          <div class="sgmrfln24-q-heading">
+            <span>प्र. 3) FLN LO-4 : दैनंदिन जीवनातील मराठी वापर व संभाषण.</span>
+            <span class="sgmrfln24-q-marks">(${is20 ? 6 : 3} गुण)</span>
+          </div>
+          <div class="sgmrfln24-scene-box">${sb.svg}</div>
+          <ol class="sgmrfln24-q-list">
+            <li>${sb.q1} : _______________________________________</li>
+            <li>${pol.q} : _______________________________________</li>
+            <li><span class="sgmrfln24-stage-tag">मौखिक</span> स्वतःची ओळख मराठीत 3 वाक्यांत तोंडी सांगा.</li>
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgmrfln24-ans-item"><strong>प्र. 3 (FLN LO-4):</strong> 1) ${sb.a1} | 2) ${pol.a} | 3) मौखिक ओळख अचूक सांगितल्यास गुण द्यावेत.</div>`);
+
+      return { sections, answers };
+    }
+
+    // ==========================================
+    // MAIN GENERATOR
+    // ==========================================
+    function sgmrfln24Generate() {
+      syncHeader();
+
+      const cls = parseInt(document.getElementById('sgmrfln24-class').value, 10);
+      const lo = document.getElementById('sgmrfln24-lo').value;
+      const marks = parseInt(document.getElementById('sgmrfln24-marks').value, 10);
+      const isUpper = cls >= 6;
+
+      const loTitles = {
+        LO2: 'FLN LO-2 : वाचलेल्या विषयाला समजून घेऊन, प्रश्नांना उत्तर देणे (कोण, काय, कुठे, का)',
+        LO3: 'FLN LO-3 : सोप्या वाक्यांना स्वतःहून लिहिणे (3 ते 5 वाक्ये)',
+        LO4: 'FLN LO-4 : दैनंदिन जीवनात मराठी भाषेचा बोलण्यासाठी तसेच वापर करणे',
+        ALL: 'एकत्रित FLN तपासणी : मराठी LO-2, LO-3 व LO-4 (सर्व टप्पे)'
+      };
+      document.getElementById('sgmrfln24-out-lo-bar').textContent = loTitles[lo];
+
+      let res;
+      if (lo === 'LO2') res = buildLO2(isUpper, marks);
+      else if (lo === 'LO3') res = buildLO3(marks);
+      else if (lo === 'LO4') res = buildLO4(marks);
+      else res = buildAll(isUpper, marks);
+
+      document.getElementById('sgmrfln24-questions-container').innerHTML = res.sections.join('');
+      document.getElementById('sgmrfln24-answers-container').innerHTML = res.answers.join('');
+    }
+
+    // ==========================================
+    // PRINT & ANSWER KEY TOGGLE
+    // ==========================================
+    function sgmrfln24Print(mode) {
+      document.body.classList.remove('sgmrfln24-print-paper-only', 'sgmrfln24-print-key-only', 'sgmrfln24-print-both');
+      if (mode === 'paper') document.body.classList.add('sgmrfln24-print-paper-only');
+      else if (mode === 'key') document.body.classList.add('sgmrfln24-print-key-only');
+      else document.body.classList.add('sgmrfln24-print-both');
+
+      window.print();
+    }
+
+    function sgmrfln24ToggleKey() {
+      document.getElementById('sgmrfln24-answer-paper').classList.toggle('sgmrfln24-hidden');
+    }
+
+    // Initial Load
+    updateLODesc();
+    sgmrfln24Generate();
+  </script>
+</body>
+</html>
